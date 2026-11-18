@@ -50,7 +50,36 @@
   "text_link_quickjs_docs": "Документация QuickJS",
   "text_link_quickjs_source": "Репозиторий исходников QuickJS",
   "text_link_third_party_notices": "Сторонние уведомления",
-  "p_instruction_backend": "Этот release включает закрепленные официальные исходники QuickJS {{ quickjs_version }} как native library и создает новый runtime для каждого запроса. Source читается из immutable descriptor; stdout, stderr, errors, cancellation, limits и completion возвращаются через host contract.",
-  "p_instruction_more": "Выбор ABI, точные ограничения, свойства безопасности, проверка сборки и полная область версии 1.0 описаны в [README проекта]({{ repo_url }}).",
-  "p_icon_artwork": "Значок сохраняет [SVG, предоставленный сопровождающим проекта]({{ icon_source_url }}), и исходную композицию. Настройте его в Icon Studio и проверьте соответствие рецепта ресурсам командой `python .python/generate_icon_studio.py --check`."
+  "p_icon_artwork": "Значок сохраняет [SVG, предоставленный сопровождающим проекта]({{ icon_source_url }}), и исходную композицию. Настройте его в Icon Studio и проверьте соответствие рецепта ресурсам командой `python .python/generate_icon_studio.py --check`.",
+  "instruction_p_what": "QuickJS Runtime позволяет AutoJs6 выполнять JavaScript на движке QuickJS: скрипты, начинающиеся с `\"quickjs\";`, выполняются в отдельном процессе плагина, и каждый запуск получает новый экземпляр движка. Плагин предоставляет только стандартный JavaScript и вывод, поэтому подходит для вычислительных скриптов, не работающих с экраном и устройством.",
+  "instruction_h3_start": "Начало работы",
+  "instruction_start_steps": [
+    "Убедитесь, что этот плагин включён в Центре плагинов AutoJs6.",
+    "Напишите `\"quickjs\";` в первой строке файла `.js` или `.mjs` либо назовите файл `*.quickjs.js` (скрипт) или `*.quickjs.mjs` (модуль ES).",
+    "Запустите файл в AutoJs6 как обычно; вывод появится в консоли AutoJs6."
+  ],
+  "instruction_h3_script": "Использование в скриптах",
+  "instruction_p_script": "Обычный скрипт может использовать BigInt и другие возможности стандартного JavaScript:",
+  "instruction_p_script_module": "Модуль ES (имя файла `*.quickjs.mjs`) поддерживает `await` верхнего уровня:",
+  "instruction_script_notes": [
+    "Глобальные объекты - только встроенные объекты стандартного JavaScript, `console` (log, info, debug, warn, error), `print` и `scriptArgs`.",
+    "Нет API автоматизации AutoJs6, объектов Java, файлов, сети и таймеров, другие файлы импортировать нельзя. Для этих возможностей используйте встроенный в AutoJs6 движок Rhino или плагин Node.js Runtime."
+  ],
+  "instruction_h3_requirements": "Требования",
+  "instruction_requirements": [
+    "Android 7.0 или новее и AutoJs6 6.8.0 или новее.",
+    "Поддерживаются устройства arm64-v8a, armeabi-v7a, x86_64 и x86. Дополнительные разрешения плагину не нужны."
+  ],
+  "instruction_h3_faq": "Частые вопросы",
+  "instruction_faq": [
+    {
+      "q": "Причины, по которым скрипт останавливается во время выполнения",
+      "a": "По умолчанию каждый запуск длится не более 60 секунд, использует не более 64 MiB памяти и выводит не более 4 MiB (стандартный вывод и вывод ошибок вместе); при превышении любого из ограничений скрипт останавливается. Для долгих задач и большого вывода используйте Rhino или Node.js Runtime."
+    },
+    {
+      "q": "Использование в упакованных приложениях",
+      "a": "Невозможно. Упакованные приложения не поддерживают QuickJS."
+    }
+  ],
+  "instruction_p_more": "Все доступные в QuickJS точки входа см. в [Документация AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), поддержку языка движком - в [документации QuickJS]({{ quickjs_documentation_url }}), дополнительные сведения - на [странице проекта]({{ repo_url }})."
 }

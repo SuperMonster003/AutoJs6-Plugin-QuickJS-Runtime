@@ -1,24 +1,46 @@
-QuickJS Runtime является отдельным плагином Android, позволяющим AutoJs6 выбрать [QuickJS](https://bellard.org/quickjs/) как независимый движок JavaScript. Каждый запрос получает новые native runtime и context в изолированном процессе `:quickjs_runtime`. Исходный код и события передаются через версионный контракт Binder, поэтому это настоящий QuickJS, а не псевдоним Rhino, Node.js или Bun.
+QuickJS Runtime позволяет AutoJs6 выполнять JavaScript на движке QuickJS: скрипты, начинающиеся с `"quickjs";`, выполняются в отдельном процессе плагина, и каждый запуск получает новый экземпляр движка. Плагин предоставляет только стандартный JavaScript и вывод, поэтому подходит для вычислительных скриптов, не работающих с экраном и устройством.
 
-Этот release включает закрепленные официальные исходники QuickJS 2026-06-04 как native library и создает новый runtime для каждого запроса. Source читается из immutable descriptor; stdout, stderr, errors, cancellation, limits и completion возвращаются через host contract.
+### Начало работы
 
-### Быстрый старт
+1. Убедитесь, что этот плагин включён в Центре плагинов AutoJs6.
+2. Напишите `"quickjs";` в первой строке файла `.js` или `.mjs` либо назовите файл `*.quickjs.js` (скрипт) или `*.quickjs.mjs` (модуль ES).
+3. Запустите файл в AutoJs6 как обычно; вывод появится в консоли AutoJs6.
 
-```javascript
+### Использование в скриптах
+
+Обычный скрипт может использовать BigInt и другие возможности стандартного JavaScript:
+
+```js
 "quickjs";
 
-console.log("QuickJS 2026-06-04");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-Вывод указывает QuickJS 2026-06-04, печатает текст Unicode и вычисляет выражение BigInt.
+Модуль ES (имя файла `*.quickjs.mjs`) поддерживает `await` верхнего уровня:
 
-### Совместимость и область
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-- Движок: официальный QuickJS 2026-06-04, revision `2026-06-04+3d5e064e9d`, commit [`3d5e064e9dd67c70f7962836505a7fa067bf0a4e`](https://github.com/bellard/quickjs/commit/3d5e064e9dd67c70f7962836505a7fa067bf0a4e), SHA-256 архива исходников `b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a`.
-- Платформа: Android 7.0 (API 24) или новее. APK для одного ABI поддерживают `arm64-v8a`, `armeabi-v7a`, `x86_64` и `x86`; APK `universal` содержит все четыре.
-- Язык: поддерживаются JavaScript scripts и однофайловые ES modules, включая BigInt, Unicode, Promise jobs и module top-level await. TypeScript не разбирается.
-- Ограничения: исходник до 8 MiB, stdout и stderr вместе до 4 MiB, timeout по умолчанию 60 seconds, memory по умолчанию 64 MiB, максимум memory 256 MiB, stack по умолчанию 1 MiB.
-- Граница runtime: плагин добавляет только ограниченные output helpers `console` и `print`. Host automation API, Java objects, filesystem, network API, `std`, `os`, native addons, timers и многофайловые module graphs не входят в версию 1.0.
+- Глобальные объекты - только встроенные объекты стандартного JavaScript, `console` (log, info, debug, warn, error), `print` и `scriptArgs`.
+- Нет API автоматизации AutoJs6, объектов Java, файлов, сети и таймеров, другие файлы импортировать нельзя. Для этих возможностей используйте встроенный в AutoJs6 движок Rhino или плагин Node.js Runtime.
 
-Выбор ABI, точные ограничения, свойства безопасности, проверка сборки и полная область версии 1.0 описаны в [README проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+### Требования
+
+- Android 7.0 или новее и AutoJs6 6.8.0 или новее.
+- Поддерживаются устройства arm64-v8a, armeabi-v7a, x86_64 и x86. Дополнительные разрешения плагину не нужны.
+
+### Частые вопросы
+
+**Причины, по которым скрипт останавливается во время выполнения**
+
+По умолчанию каждый запуск длится не более 60 секунд, использует не более 64 MiB памяти и выводит не более 4 MiB (стандартный вывод и вывод ошибок вместе); при превышении любого из ограничений скрипт останавливается. Для долгих задач и большого вывода используйте Rhino или Node.js Runtime.
+
+**Использование в упакованных приложениях**
+
+Невозможно. Упакованные приложения не поддерживают QuickJS.
+
+Все доступные в QuickJS точки входа см. в [Документация AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), поддержку языка движком - в [документации QuickJS](https://bellard.org/quickjs/quickjs.html), дополнительные сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

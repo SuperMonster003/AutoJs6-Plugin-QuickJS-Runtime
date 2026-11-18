@@ -1,24 +1,46 @@
-QuickJS Runtime est un plugin Android autonome qui permet à AutoJs6 de choisir [QuickJS](https://bellard.org/quickjs/) comme moteur JavaScript indépendant. Chaque requête reçoit un runtime et un contexte natifs neufs dans le processus isolé `:quickjs_runtime`. Le code et les événements traversent un contrat Binder versionné: il s'agit donc du véritable QuickJS, et non d'un alias de Rhino, Node.js ou Bun.
+QuickJS Runtime permet à AutoJs6 d'exécuter du JavaScript avec le moteur QuickJS: les scripts qui commencent par `"quickjs";` s'exécutent dans le processus séparé de ce plugin, avec une nouvelle instance du moteur à chaque exécution. Il ne fournit que le JavaScript standard et la sortie, ce qui convient aux scripts de calcul qui n'agissent ni sur l'écran ni sur l'appareil.
 
-Cette version intègre les sources officielles fixées de QuickJS 2026-06-04 dans une bibliothèque native et crée un runtime neuf pour chaque requête. La source est lue depuis un descripteur immuable; stdout, stderr, erreurs, annulation, limites et fin reviennent via le contrat hôte.
+### Prise en main
 
-### Démarrage rapide
+1. Vérifiez que ce plugin est activé dans le Centre des plugins d'AutoJs6.
+2. Écrivez `"quickjs";` sur la première ligne d'un fichier `.js` ou `.mjs`, ou nommez le fichier `*.quickjs.js` (script) ou `*.quickjs.mjs` (module ES).
+3. Exécutez le fichier dans AutoJs6 comme d'habitude; la sortie s'affiche dans la console d'AutoJs6.
 
-```javascript
+### Utilisation dans les scripts
+
+Un script ordinaire peut utiliser BigInt et les autres fonctions du JavaScript standard:
+
+```js
 "quickjs";
 
-console.log("QuickJS 2026-06-04");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-La sortie identifie QuickJS 2026-06-04, affiche du texte Unicode et évalue une expression BigInt.
+Un module ES (nom de fichier `*.quickjs.mjs`) prend en charge `await` au niveau supérieur:
 
-### Compatibilité et portée
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-- Moteur: QuickJS officiel 2026-06-04, révision `2026-06-04+3d5e064e9d`, commit [`3d5e064e9dd67c70f7962836505a7fa067bf0a4e`](https://github.com/bellard/quickjs/commit/3d5e064e9dd67c70f7962836505a7fa067bf0a4e), avec SHA-256 `b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a` pour l'archive source.
-- Plateforme: Android 7.0 (API 24) ou ultérieur. Les APK mono-ABI prennent en charge `arm64-v8a`, `armeabi-v7a`, `x86_64` et `x86`; l'APK `universal` contient les quatre.
-- Langage: scripts JavaScript et modules ES mono-fichier, avec BigInt, Unicode, jobs Promise et top-level await de module. TypeScript n'est pas analysé.
-- Limites: source jusqu'à 8 MiB, stdout et stderr combinés jusqu'à 4 MiB, délai par défaut 60 seconds, mémoire par défaut 64 MiB, mémoire maximale 256 MiB et stack par défaut 1 MiB.
-- Frontière du runtime: le plugin ajoute seulement les helpers de sortie bornés `console` et `print`. API d'automatisation, objets Java, fichiers, réseau, `std`, `os`, addons natifs, timers et graphes multi-fichiers sont hors de la version 1.0.
+- Les seuls objets globaux sont les objets intégrés du JavaScript standard, `console` (log, info, debug, warn, error), `print` et `scriptArgs`.
+- Il n'y a ni API d'automatisation d'AutoJs6, ni objets Java, ni fichiers, ni réseau, ni minuteries, et les autres fichiers ne peuvent pas être importés. Pour ces fonctions, utilisez le moteur Rhino intégré à AutoJs6 ou le plugin Node.js Runtime.
 
-Consultez le [README du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) pour le choix ABI, les limites exactes, les propriétés de sécurité, la vérification de compilation et toute la portée de la version 1.0.
+### Prérequis
+
+- Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.
+- Les appareils arm64-v8a, armeabi-v7a, x86_64 et x86 sont pris en charge. Ce plugin n'a besoin d'aucune autorisation supplémentaire.
+
+### Questions fréquentes
+
+**Raisons pour lesquelles un script est arrêté en cours d'exécution**
+
+Par défaut, chaque exécution dure au plus 60 secondes, utilise au plus 64 MiB de mémoire et écrit au plus 4 MiB de sortie (sortie standard et sortie d'erreur ensemble); le script est arrêté s'il dépasse l'une de ces limites. Utilisez Rhino ou Node.js Runtime pour les tâches longues ou les sorties volumineuses.
+
+**Utilisation dans les applications empaquetées**
+
+Impossible. Les applications empaquetées ne prennent pas en charge QuickJS.
+
+Voir [Documentation AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) pour toutes les entrées disponibles dans QuickJS, la [documentation de QuickJS](https://bellard.org/quickjs/quickjs.html) pour la prise en charge du langage par le moteur, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) pour plus d'informations.

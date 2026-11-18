@@ -1,24 +1,46 @@
-QuickJS Runtime 是獨立 Android 外掛, 讓 AutoJs6 可選擇 [QuickJS](https://bellard.org/quickjs/) 作為獨立 JavaScript 引擎. 每個請求都會在隔離的 `:quickjs_runtime` 程序中取得全新的原生執行環境和 context. 原始碼與事件經版本化 Binder 契約傳輸, 因此這是真正的 QuickJS 執行, 並非 Rhino, Node.js 或 Bun 的別名.
+QuickJS Runtime 讓 AutoJs6 使用 QuickJS 引擎執行 JavaScript: 以 `"quickjs";` 開頭的指令碼在本外掛的獨立行程中執行, 每次執行都使用全新的引擎實例. 它只提供標準 JavaScript 與輸出功能, 適合執行與介面和裝置無關的計算類指令碼.
 
-此版本把固定的官方 QuickJS 2026-06-04 原始碼嵌入原生 library, 並為每個請求建立全新執行環境. 原始碼從不可變 descriptor 讀取; stdout, stderr, error, cancellation, limit 和 completion 經宿主契約回傳.
+### 開始使用
 
-### 快速開始
+1. 確認 AutoJs6 外掛中心裡本外掛已啟用.
+2. 在 `.js` 或 `.mjs` 檔案的第一行寫 `"quickjs";`, 或把檔案命名為 `*.quickjs.js` (指令碼) 或 `*.quickjs.mjs` (ES module).
+3. 在 AutoJs6 中照常執行該檔案, 輸出顯示在 AutoJs6 的主控台中.
 
-```javascript
+### 在指令碼中使用
+
+一般指令碼, 可以使用 BigInt 等標準 JavaScript 功能:
+
+```js
 "quickjs";
 
-console.log("QuickJS 2026-06-04");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-輸出會識別 QuickJS 2026-06-04, 顯示 Unicode 文字並計算 BigInt 運算式.
+ES module (檔名為 `*.quickjs.mjs`) 支援頂層 `await`:
 
-### 相容性和範圍
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-- 引擎: 官方 QuickJS 2026-06-04, 修訂版 `2026-06-04+3d5e064e9d`, commit [`3d5e064e9dd67c70f7962836505a7fa067bf0a4e`](https://github.com/bellard/quickjs/commit/3d5e064e9dd67c70f7962836505a7fa067bf0a4e), 原始碼封存 SHA-256 為 `b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a`.
-- 平台: Android 7.0 (API 24) 或更新版本. 單 ABI APK 支援 `arm64-v8a`, `armeabi-v7a`, `x86_64` 和 `x86`; `universal` APK 包含全部四種 ABI.
-- 語言: 支援 JavaScript script 和單檔 ES module, 包括 BigInt, Unicode, Promise job 和 module top-level await. 不解析 TypeScript.
-- 請求限制: 原始碼最大 8 MiB, stdout 與 stderr 合計最大 4 MiB, 預設 timeout 60 seconds, 預設記憶體 64 MiB, 最大記憶體 256 MiB, 預設 stack 1 MiB.
-- 執行環境邊界: 外掛只加入有界的 `console` 和 `print` 輸出 helper. 宿主自動化 API, Java 物件, 檔案系統和網路 API, `std`, `os`, 原生 addon, timer 及多檔 module graph 不屬於 1.0 版範圍.
+- 全域物件只有標準 JavaScript 內建物件, `console` (log, info, debug, warn, error), `print` 與 `scriptArgs`.
+- 不提供 AutoJs6 的自動化 API, Java 物件, 檔案, 網路與計時器, 也不能匯入其他檔案. 需要這些功能時, 請使用 AutoJs6 內建的 Rhino 引擎或 Node.js Runtime 外掛.
 
-ABI 選擇, 精確限制, 安全屬性, 建置驗證和完整 1.0 版範圍請參閱 [專案 README](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+### 執行需求
+
+- Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.
+- 支援 arm64-v8a, armeabi-v7a, x86_64 與 x86 裝置. 本外掛不需要額外的權限.
+
+### 常見問題
+
+**指令碼執行中被結束的原因**
+
+每次執行預設最長 60 秒, 記憶體預設不超過 64 MiB, 輸出 (標準輸出與標準錯誤合計) 不超過 4 MiB, 超出任一項時指令碼被結束. 長時間執行或輸出較多的工作請改用 Rhino 或 Node.js Runtime.
+
+**打包應用程式中是否可用**
+
+無法使用. 打包的應用程式不支援 QuickJS.
+
+QuickJS 中可用的全部入口見 [AutoJs6 文件 > 執行環境 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis), 引擎的語言支援見 [QuickJS 官方文件](https://bellard.org/quickjs/quickjs.html), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

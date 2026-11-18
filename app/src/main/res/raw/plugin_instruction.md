@@ -1,24 +1,46 @@
-QuickJS Runtime is a standalone Android plugin that lets AutoJs6 select [QuickJS](https://bellard.org/quickjs/) as an independent JavaScript engine. Every request gets a fresh native runtime and context inside the isolated `:quickjs_runtime` process. Source and events cross a versioned Binder contract, so this is real QuickJS execution and not an alias for Rhino, Node.js, or Bun.
+QuickJS Runtime lets AutoJs6 run JavaScript with the QuickJS engine: scripts that start with `"quickjs";` run in this plugin's separate process, with a fresh engine instance for every run. It only provides standard JavaScript and output, which suits computing scripts that do not touch the screen or the device.
 
-This release embeds the pinned official QuickJS 2026-06-04 source as a native library and creates a fresh runtime for every request. Source is read from an immutable descriptor; stdout, stderr, errors, cancellation, limits, and completion return through the host contract.
+### Getting started
 
-### Quick Start
+1. Make sure this plugin is enabled in the AutoJs6 Plugin Center.
+2. Write `"quickjs";` on the first line of a `.js` or `.mjs` file, or name the file `*.quickjs.js` (script) or `*.quickjs.mjs` (ES module).
+3. Run the file in AutoJs6 as usual; the output appears in the AutoJs6 console.
 
-```javascript
+### Using it in scripts
+
+A plain script can use BigInt and other standard JavaScript features:
+
+```js
 "quickjs";
 
-console.log("QuickJS 2026-06-04");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-The output identifies QuickJS 2026-06-04, prints Unicode text, and evaluates a BigInt expression.
+An ES module (file name `*.quickjs.mjs`) supports top-level `await`:
 
-### Compatibility and Scope
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-- Engine: official QuickJS 2026-06-04, revision `2026-06-04+3d5e064e9d`, commit [`3d5e064e9dd67c70f7962836505a7fa067bf0a4e`](https://github.com/bellard/quickjs/commit/3d5e064e9dd67c70f7962836505a7fa067bf0a4e), with source archive SHA-256 `b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a`.
-- Platform: Android 7.0 (API 24) or later. Single-ABI APKs support `arm64-v8a`, `armeabi-v7a`, `x86_64`, and `x86`; the `universal` APK contains all four.
-- Language: JavaScript scripts and single-file ES modules are supported, including BigInt, Unicode, Promise jobs, and module top-level await. TypeScript is not parsed.
-- Request bounds: source up to 8 MiB, combined stdout and stderr up to 4 MiB, default timeout 60 seconds, default memory 64 MiB, maximum memory 256 MiB, and default stack 1 MiB.
-- Runtime boundary: only bounded `console` and `print` output helpers are added by the plugin. Host automation APIs, Java objects, filesystem and network APIs, `std`, `os`, native addons, timers, and multi-file module graphs are outside version 1.0.
+- The only globals are the standard JavaScript built-ins, `console` (log, info, debug, warn, error), `print` and `scriptArgs`.
+- There are no AutoJs6 automation APIs, Java objects, files, network or timers, and other files cannot be imported. For these features, use the Rhino engine built into AutoJs6 or the Node.js Runtime plugin.
 
-See the [project README](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) for ABI selection, exact limits, security properties, build verification, and the complete version 1.0 scope.
+### Requirements
+
+- Android 7.0 or later and AutoJs6 6.8.0 or later.
+- arm64-v8a, armeabi-v7a, x86_64 and x86 devices are supported. This plugin needs no extra permission.
+
+### FAQ
+
+**Why a script is stopped while running**
+
+By default each run lasts at most 60 seconds, uses at most 64 MiB of memory and writes at most 4 MiB of output (standard output and standard error together); the script is stopped when it goes beyond any of them. Use Rhino or Node.js Runtime for long-running tasks or large output.
+
+**Using it in packaged apps**
+
+Not possible. Packaged apps do not support QuickJS.
+
+See [AutoJs6 documentation > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) for every entry available in QuickJS, the [QuickJS documentation](https://bellard.org/quickjs/quickjs.html) for the language support of the engine, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) for more information.

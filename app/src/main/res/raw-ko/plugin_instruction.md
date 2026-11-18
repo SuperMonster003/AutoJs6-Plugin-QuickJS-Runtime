@@ -1,24 +1,46 @@
-QuickJS Runtime은 AutoJs6에서 [QuickJS](https://bellard.org/quickjs/)를 독립 JavaScript 엔진으로 선택할 수 있게 하는 독립 Android 플러그인입니다. 각 요청은 격리된 `:quickjs_runtime` 프로세스에서 새 native runtime과 context를 받습니다. 소스와 이벤트는 버전이 지정된 Binder contract를 통과하므로 Rhino, Node.js, Bun의 alias가 아닌 실제 QuickJS 실행입니다.
+QuickJS Runtime은 AutoJs6가 QuickJS 엔진으로 JavaScript를 실행하게 합니다. `"quickjs";`로 시작하는 스크립트는 이 플러그인의 별도 프로세스에서 실행되며, 실행할 때마다 새 엔진 인스턴스를 사용합니다. 표준 JavaScript와 출력 기능만 제공하므로 화면이나 기기를 다루지 않는 계산용 스크립트에 적합합니다.
 
-이 release는 고정된 공식 QuickJS 2026-06-04 source를 native library에 포함하고 요청마다 새 runtime을 만듭니다. Source는 immutable descriptor에서 읽으며 stdout, stderr, error, cancellation, limit, completion은 host contract로 반환됩니다.
+### 시작하기
 
-### 빠른 시작
+1. AutoJs6 플러그인 센터에서 이 플러그인이 활성화되어 있는지 확인합니다.
+2. `.js` 또는 `.mjs` 파일의 첫 줄에 `"quickjs";`를 쓰거나 파일 이름을 `*.quickjs.js` (스크립트) 또는 `*.quickjs.mjs` (ES module) 로 정합니다.
+3. AutoJs6에서 평소처럼 파일을 실행합니다. 출력은 AutoJs6 콘솔에 표시됩니다.
 
-```javascript
+### 스크립트에서 사용하기
+
+일반 스크립트에서는 BigInt 등 표준 JavaScript 기능을 사용할 수 있습니다:
+
+```js
 "quickjs";
 
-console.log("QuickJS 2026-06-04");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-출력은 QuickJS 2026-06-04를 표시하고 Unicode 텍스트와 BigInt 식 결과를 출력합니다.
+ES module (파일 이름 `*.quickjs.mjs`) 은 최상위 `await`를 지원합니다:
 
-### 호환성과 범위
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-- 엔진: 공식 QuickJS 2026-06-04, revision `2026-06-04+3d5e064e9d`, commit [`3d5e064e9dd67c70f7962836505a7fa067bf0a4e`](https://github.com/bellard/quickjs/commit/3d5e064e9dd67c70f7962836505a7fa067bf0a4e), source archive SHA-256 `b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a`.
-- 플랫폼: Android 7.0 (API 24) 이상. 단일 ABI APK는 `arm64-v8a`, `armeabi-v7a`, `x86_64`, `x86`을 지원하며 `universal` APK는 네 가지 모두를 포함합니다.
-- 언어: JavaScript script와 단일 파일 ES module을 지원하며 BigInt, Unicode, Promise job, module top-level await를 포함합니다. TypeScript는 parse하지 않습니다.
-- 요청 제한: 소스 8 MiB, stdout과 stderr 합계 4 MiB, 기본 timeout 60 seconds, 기본 memory 64 MiB, 최대 memory 256 MiB, 기본 stack 1 MiB.
-- Runtime 경계: 플러그인은 제한된 `console`과 `print` 출력 helper만 추가합니다. Host automation API, Java object, filesystem, network API, `std`, `os`, native addon, timer, 다중 파일 module graph는 버전 1.0 범위 밖입니다.
+- 전역 객체는 표준 JavaScript 내장 객체, `console` (log, info, debug, warn, error), `print`, `scriptArgs`뿐입니다.
+- AutoJs6 자동화 API, Java 객체, 파일, 네트워크, 타이머가 없으며 다른 파일을 가져올 수도 없습니다. 이런 기능이 필요하면 AutoJs6에 내장된 Rhino 엔진이나 Node.js Runtime 플러그인을 사용하십시오.
 
-ABI 선택, 정확한 제한, security property, build verification, 버전 1.0의 전체 범위는 [project README](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime)를 참조하십시오.
+### 요구 사항
+
+- Android 7.0 이상, AutoJs6 6.8.0 이상.
+- arm64-v8a, armeabi-v7a, x86_64, x86 기기를 지원합니다. 이 플러그인은 추가 권한이 필요 없습니다.
+
+### 자주 묻는 질문
+
+**스크립트가 실행 중에 종료되는 이유**
+
+기본적으로 한 번의 실행은 최대 60초, 메모리는 최대 64 MiB, 출력 (표준 출력과 표준 오류 합계) 은 최대 4 MiB이며, 이 중 하나라도 넘으면 스크립트가 종료됩니다. 오래 실행되거나 출력이 많은 작업에는 Rhino나 Node.js Runtime을 사용하십시오.
+
+**패키징한 앱에서 사용할 수 있는지 여부**
+
+사용할 수 없습니다. 패키징한 앱은 QuickJS를 지원하지 않습니다.
+
+QuickJS에서 사용할 수 있는 모든 항목은 [AutoJs6 문서 > 런타임 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis)를, 엔진의 언어 지원은 [QuickJS 공식 문서](https://bellard.org/quickjs/quickjs.html)를, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime)를 참고하십시오.

@@ -1,24 +1,46 @@
-QuickJS Runtime إضافة Android مستقلة تتيح لـ AutoJs6 اختيار [QuickJS](https://bellard.org/quickjs/) كمحرك JavaScript مستقل. يحصل كل طلب على runtime و context أصليين جديدين داخل العملية المعزولة `:quickjs_runtime`. ينتقل المصدر والأحداث عبر عقد Binder ذي إصدار محدد, لذلك فهذا تنفيذ QuickJS حقيقي وليس اسما مستعارا لـ Rhino أو Node.js أو Bun.
+تتيح QuickJS Runtime لـ AutoJs6 تشغيل JavaScript بمحرك QuickJS: تعمل السكربتات التي تبدأ بـ `"quickjs";` في عملية مستقلة لهذه الإضافة, ويُستخدم مثيل جديد للمحرك في كل تشغيل. وهي توفر JavaScript القياسية والإخراج فقط, لذا تناسب سكربتات الحساب التي لا تتعامل مع الشاشة أو الجهاز.
 
-يضمن هذا release source QuickJS الرسمي المثبت 2026-06-04 كمكتبة native وينشئ runtime جديدا لكل طلب. يقرأ source من immutable descriptor; وتعود stdout و stderr و errors و cancellation و limits و completion عبر عقد host.
+### البدء
 
-### بدء سريع
+1. تأكد من أن هذه الإضافة مفعّلة في مركز الإضافات في AutoJs6.
+2. اكتب `"quickjs";` في السطر الأول من ملف `.js` أو `.mjs`, أو سمِّ الملف `*.quickjs.js` (سكربت) أو `*.quickjs.mjs` (وحدة ES).
+3. شغّل الملف في AutoJs6 كالمعتاد; ويظهر الإخراج في وحدة تحكم AutoJs6.
 
-```javascript
+### الاستخدام في السكربتات
+
+يمكن للسكربت العادي استخدام BigInt وغيرها من ميزات JavaScript القياسية:
+
+```js
 "quickjs";
 
-console.log("QuickJS 2026-06-04");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-يعرض الناتج QuickJS 2026-06-04, ويطبع نص Unicode ويقيم تعبير BigInt.
+تدعم وحدة ES (اسم الملف `*.quickjs.mjs`) استخدام `await` في المستوى الأعلى:
 
-### التوافق والنطاق
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-- المحرك: QuickJS الرسمي 2026-06-04, revision `2026-06-04+3d5e064e9d`, commit [`3d5e064e9dd67c70f7962836505a7fa067bf0a4e`](https://github.com/bellard/quickjs/commit/3d5e064e9dd67c70f7962836505a7fa067bf0a4e), و SHA-256 لأرشيف المصدر هو `b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a`.
-- المنصة: Android 7.0 (API 24) أو أحدث. تدعم حزم APK ذات ABI واحد `arm64-v8a` و `armeabi-v7a` و `x86_64` و `x86`; وتضم حزمة `universal` الأنواع الأربعة.
-- اللغة: تدعم JavaScript scripts و ES modules بملف واحد, بما في ذلك BigInt و Unicode و Promise jobs و module top-level await. لا يتم تحليل TypeScript.
-- الحدود: مصدر حتى 8 MiB, ومجموع stdout و stderr حتى 4 MiB, و timeout افتراضي 60 seconds, و memory افتراضية 64 MiB, و memory قصوى 256 MiB, و stack افتراضي 1 MiB.
-- حد runtime: لا تضيف الإضافة إلا مساعدي إخراج محدودين `console` و `print`. ولا تدخل host automation API أو Java objects أو filesystem أو network API أو `std` أو `os` أو native addons أو timers أو multi-file module graphs في نطاق الإصدار 1.0.
+- الكائنات العامة الوحيدة هي كائنات JavaScript القياسية المدمجة و `console` (log و info و debug و warn و error) و `print` و `scriptArgs`.
+- لا تتوفر واجهات أتمتة AutoJs6 ولا كائنات Java ولا الملفات ولا الشبكة ولا المؤقتات, ولا يمكن استيراد ملفات أخرى. لهذه الميزات استخدم محرك Rhino المدمج في AutoJs6 أو إضافة Node.js Runtime.
 
-راجع [README المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) لاختيار ABI والحدود الدقيقة وخصائص الأمان والتحقق من البناء والنطاق الكامل للإصدار 1.0.
+### المتطلبات
+
+- Android 7.0 أو أحدث و AutoJs6 6.8.0 أو أحدث.
+- تدعم أجهزة arm64-v8a و armeabi-v7a و x86_64 و x86. ولا تحتاج هذه الإضافة إلى أذونات إضافية.
+
+### الأسئلة الشائعة
+
+**سبب إيقاف السكربت أثناء التشغيل**
+
+افتراضيا يستمر كل تشغيل 60 ثانية كحد أقصى, ويستخدم 64 MiB من الذاكرة كحد أقصى, ويكتب 4 MiB من الإخراج كحد أقصى (الإخراج القياسي وإخراج الأخطاء معا), ويُوقف السكربت عند تجاوز أي منها. استخدم Rhino أو Node.js Runtime للمهام الطويلة أو كثيرة الإخراج.
+
+**الاستخدام في التطبيقات المحزّمة**
+
+غير ممكن. لا تدعم التطبيقات المحزّمة QuickJS.
+
+جميع المداخل المتاحة في QuickJS في [وثائق AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), ودعم المحرك للغة في [وثائق QuickJS](https://bellard.org/quickjs/quickjs.html), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

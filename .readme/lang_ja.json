@@ -50,7 +50,36 @@
   "text_link_quickjs_docs": "QuickJS ドキュメント",
   "text_link_quickjs_source": "QuickJS ソースリポジトリ",
   "text_link_third_party_notices": "サードパーティ通知",
-  "p_instruction_backend": "この release は固定した公式 QuickJS {{ quickjs_version }} source を native library に埋め込み, リクエストごとに新しい runtime を作成します. Source は immutable descriptor から読み, stdout, stderr, error, cancellation, limit, completion は host contract を通して返ります.",
-  "p_instruction_more": "ABI 選択, 正確な制限, security property, build verification, バージョン 1.0 の全範囲は [project README]({{ repo_url }}) を参照してください.",
-  "p_icon_artwork": "アイコンは管理者提供の [SVG 原稿]({{ icon_source_url }}) と元の構図を保持しています. Icon Studio で調整し, `python .python/generate_icon_studio.py --check` でレシピと生成リソースの一致を確認できます."
+  "p_icon_artwork": "アイコンは管理者提供の [SVG 原稿]({{ icon_source_url }}) と元の構図を保持しています. Icon Studio で調整し, `python .python/generate_icon_studio.py --check` でレシピと生成リソースの一致を確認できます.",
+  "instruction_p_what": "QuickJS Runtime は AutoJs6 で QuickJS エンジンを使って JavaScript を実行できるようにします. `\"quickjs\";` で始まるスクリプトは本プラグインの独立したプロセスで実行され, 実行のたびに新しいエンジンインスタンスが使われます. 標準の JavaScript と出力機能だけを提供するため, 画面やデバイスを操作しない計算用のスクリプトに向いています.",
+  "instruction_h3_start": "はじめに",
+  "instruction_start_steps": [
+    "AutoJs6 のプラグインセンターで本プラグインが有効になっていることを確認します.",
+    "`.js` または `.mjs` ファイルの 1 行目に `\"quickjs\";` と書くか, ファイル名を `*.quickjs.js` (スクリプト) または `*.quickjs.mjs` (ES module) にします.",
+    "AutoJs6 でいつも通りファイルを実行します. 出力は AutoJs6 のコンソールに表示されます."
+  ],
+  "instruction_h3_script": "スクリプトでの使い方",
+  "instruction_p_script": "通常のスクリプトでは BigInt などの標準 JavaScript の機能を使えます:",
+  "instruction_p_script_module": "ES module (ファイル名が `*.quickjs.mjs`) はトップレベルの `await` に対応します:",
+  "instruction_script_notes": [
+    "グローバルオブジェクトは標準 JavaScript の組み込みオブジェクト, `console` (log, info, debug, warn, error), `print`, `scriptArgs` だけです.",
+    "AutoJs6 の自動化 API, Java オブジェクト, ファイル, ネットワーク, タイマーはなく, 他のファイルもインポートできません. これらの機能が必要な場合は AutoJs6 に組み込まれた Rhino エンジンか Node.js Runtime プラグインを使ってください."
+  ],
+  "instruction_h3_requirements": "動作要件",
+  "instruction_requirements": [
+    "Android 7.0 以降, AutoJs6 6.8.0 以降.",
+    "arm64-v8a, armeabi-v7a, x86_64, x86 のデバイスに対応します. 本プラグインに追加の権限は不要です."
+  ],
+  "instruction_h3_faq": "よくある質問",
+  "instruction_faq": [
+    {
+      "q": "スクリプトが実行中に終了される理由",
+      "a": "既定では 1 回の実行は最長 60 秒, メモリは最大 64 MiB, 出力 (標準出力と標準エラーの合計) は最大 4 MiB で, いずれかを超えるとスクリプトは終了されます. 長時間の処理や出力の多い処理には Rhino か Node.js Runtime を使ってください."
+    },
+    {
+      "q": "パッケージ化したアプリでの利用可否",
+      "a": "利用できません. パッケージ化したアプリは QuickJS に対応していません."
+    }
+  ],
+  "instruction_p_more": "QuickJS で使えるすべてのエントリは [AutoJs6 ドキュメント > ランタイム API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis) を, エンジンの言語サポートは [QuickJS の公式ドキュメント]({{ quickjs_documentation_url }}) を, その他の情報は [プロジェクトページ]({{ repo_url }}) を参照してください."
 }

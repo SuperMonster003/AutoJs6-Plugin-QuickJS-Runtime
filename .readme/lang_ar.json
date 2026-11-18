@@ -50,7 +50,36 @@
   "text_link_quickjs_docs": "وثائق QuickJS",
   "text_link_quickjs_source": "مستودع source الخاص بـ QuickJS",
   "text_link_third_party_notices": "إشعارات الطرف الثالث",
-  "p_instruction_backend": "يضمن هذا release source QuickJS الرسمي المثبت {{ quickjs_version }} كمكتبة native وينشئ runtime جديدا لكل طلب. يقرأ source من immutable descriptor; وتعود stdout و stderr و errors و cancellation و limits و completion عبر عقد host.",
-  "p_instruction_more": "راجع [README المشروع]({{ repo_url }}) لاختيار ABI والحدود الدقيقة وخصائص الأمان والتحقق من البناء والنطاق الكامل للإصدار 1.0.",
-  "p_icon_artwork": "تحتفظ الأيقونة بملف [SVG الذي قدمه مسؤول المشروع]({{ icon_source_url }}) وتكوينه الأصلي. يمكن تعديلها باستخدام Icon Studio والتحقق من تطابق الوصفة والموارد المولدة بالأمر `python .python/generate_icon_studio.py --check`."
+  "p_icon_artwork": "تحتفظ الأيقونة بملف [SVG الذي قدمه مسؤول المشروع]({{ icon_source_url }}) وتكوينه الأصلي. يمكن تعديلها باستخدام Icon Studio والتحقق من تطابق الوصفة والموارد المولدة بالأمر `python .python/generate_icon_studio.py --check`.",
+  "instruction_p_what": "تتيح QuickJS Runtime لـ AutoJs6 تشغيل JavaScript بمحرك QuickJS: تعمل السكربتات التي تبدأ بـ `\"quickjs\";` في عملية مستقلة لهذه الإضافة, ويُستخدم مثيل جديد للمحرك في كل تشغيل. وهي توفر JavaScript القياسية والإخراج فقط, لذا تناسب سكربتات الحساب التي لا تتعامل مع الشاشة أو الجهاز.",
+  "instruction_h3_start": "البدء",
+  "instruction_start_steps": [
+    "تأكد من أن هذه الإضافة مفعّلة في مركز الإضافات في AutoJs6.",
+    "اكتب `\"quickjs\";` في السطر الأول من ملف `.js` أو `.mjs`, أو سمِّ الملف `*.quickjs.js` (سكربت) أو `*.quickjs.mjs` (وحدة ES).",
+    "شغّل الملف في AutoJs6 كالمعتاد; ويظهر الإخراج في وحدة تحكم AutoJs6."
+  ],
+  "instruction_h3_script": "الاستخدام في السكربتات",
+  "instruction_p_script": "يمكن للسكربت العادي استخدام BigInt وغيرها من ميزات JavaScript القياسية:",
+  "instruction_p_script_module": "تدعم وحدة ES (اسم الملف `*.quickjs.mjs`) استخدام `await` في المستوى الأعلى:",
+  "instruction_script_notes": [
+    "الكائنات العامة الوحيدة هي كائنات JavaScript القياسية المدمجة و `console` (log و info و debug و warn و error) و `print` و `scriptArgs`.",
+    "لا تتوفر واجهات أتمتة AutoJs6 ولا كائنات Java ولا الملفات ولا الشبكة ولا المؤقتات, ولا يمكن استيراد ملفات أخرى. لهذه الميزات استخدم محرك Rhino المدمج في AutoJs6 أو إضافة Node.js Runtime."
+  ],
+  "instruction_h3_requirements": "المتطلبات",
+  "instruction_requirements": [
+    "Android 7.0 أو أحدث و AutoJs6 6.8.0 أو أحدث.",
+    "تدعم أجهزة arm64-v8a و armeabi-v7a و x86_64 و x86. ولا تحتاج هذه الإضافة إلى أذونات إضافية."
+  ],
+  "instruction_h3_faq": "الأسئلة الشائعة",
+  "instruction_faq": [
+    {
+      "q": "سبب إيقاف السكربت أثناء التشغيل",
+      "a": "افتراضيا يستمر كل تشغيل 60 ثانية كحد أقصى, ويستخدم 64 MiB من الذاكرة كحد أقصى, ويكتب 4 MiB من الإخراج كحد أقصى (الإخراج القياسي وإخراج الأخطاء معا), ويُوقف السكربت عند تجاوز أي منها. استخدم Rhino أو Node.js Runtime للمهام الطويلة أو كثيرة الإخراج."
+    },
+    {
+      "q": "الاستخدام في التطبيقات المحزّمة",
+      "a": "غير ممكن. لا تدعم التطبيقات المحزّمة QuickJS."
+    }
+  ],
+  "instruction_p_more": "جميع المداخل المتاحة في QuickJS في [وثائق AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), ودعم المحرك للغة في [وثائق QuickJS]({{ quickjs_documentation_url }}), ومعلومات أخرى في [صفحة المشروع]({{ repo_url }})."
 }

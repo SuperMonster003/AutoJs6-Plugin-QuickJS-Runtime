@@ -50,7 +50,36 @@
   "text_link_quickjs_docs": "Documentación de QuickJS",
   "text_link_quickjs_source": "Repositorio fuente de QuickJS",
   "text_link_third_party_notices": "Avisos de terceros",
-  "p_instruction_backend": "Esta versión integra las fuentes oficiales fijadas de QuickJS {{ quickjs_version }} como biblioteca nativa y crea un runtime nuevo para cada solicitud. El código se lee desde un descriptor inmutable; stdout, stderr, errores, cancelación, límites y finalización regresan por el contrato del host.",
-  "p_instruction_more": "Consulta el [README del proyecto]({{ repo_url }}) para elegir ABI, conocer límites exactos, propiedades de seguridad, verificación de compilación y el alcance completo de la versión 1.0.",
-  "p_icon_artwork": "El icono conserva el [SVG proporcionado por el mantenedor]({{ icon_source_url }}) y su composición original. Ajústelo con Icon Studio y compruebe la receta y los recursos generados con `python .python/generate_icon_studio.py --check`."
+  "p_icon_artwork": "El icono conserva el [SVG proporcionado por el mantenedor]({{ icon_source_url }}) y su composición original. Ajústelo con Icon Studio y compruebe la receta y los recursos generados con `python .python/generate_icon_studio.py --check`.",
+  "instruction_p_what": "QuickJS Runtime permite que AutoJs6 ejecute JavaScript con el motor QuickJS: los scripts que empiezan por `\"quickjs\";` se ejecutan en el proceso independiente de este plugin, con una instancia nueva del motor en cada ejecución. Solo ofrece JavaScript estándar y salida, por lo que es adecuado para scripts de cálculo que no actúan sobre la pantalla ni el dispositivo.",
+  "instruction_h3_start": "Primeros pasos",
+  "instruction_start_steps": [
+    "Compruebe que este plugin está activado en el Centro de plugins de AutoJs6.",
+    "Escriba `\"quickjs\";` en la primera línea de un archivo `.js` o `.mjs`, o nombre el archivo `*.quickjs.js` (script) o `*.quickjs.mjs` (módulo ES).",
+    "Ejecute el archivo en AutoJs6 como de costumbre; la salida aparece en la consola de AutoJs6."
+  ],
+  "instruction_h3_script": "Uso en scripts",
+  "instruction_p_script": "Un script normal puede usar BigInt y otras funciones del JavaScript estándar:",
+  "instruction_p_script_module": "Un módulo ES (nombre de archivo `*.quickjs.mjs`) admite `await` de nivel superior:",
+  "instruction_script_notes": [
+    "Los únicos objetos globales son los integrados del JavaScript estándar, `console` (log, info, debug, warn, error), `print` y `scriptArgs`.",
+    "No hay API de automatización de AutoJs6, objetos Java, archivos, red ni temporizadores, y no se pueden importar otros archivos. Para estas funciones, use el motor Rhino integrado en AutoJs6 o el plugin Node.js Runtime."
+  ],
+  "instruction_h3_requirements": "Requisitos",
+  "instruction_requirements": [
+    "Android 7.0 o posterior y AutoJs6 6.8.0 o posterior.",
+    "Se admiten dispositivos arm64-v8a, armeabi-v7a, x86_64 y x86. Este plugin no necesita permisos adicionales."
+  ],
+  "instruction_h3_faq": "Preguntas frecuentes",
+  "instruction_faq": [
+    {
+      "q": "Motivos por los que un script se detiene durante la ejecución",
+      "a": "Por defecto, cada ejecución dura como máximo 60 segundos, usa como máximo 64 MiB de memoria y escribe como máximo 4 MiB de salida (salida estándar y de error juntas); el script se detiene si supera cualquiera de estos límites. Use Rhino o Node.js Runtime para tareas largas o con mucha salida."
+    },
+    {
+      "q": "Uso en aplicaciones empaquetadas",
+      "a": "No es posible. Las aplicaciones empaquetadas no admiten QuickJS."
+    }
+  ],
+  "instruction_p_more": "Consulte [Documentación de AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) para todas las entradas disponibles en QuickJS, la [documentación de QuickJS]({{ quickjs_documentation_url }}) para el soporte del lenguaje en el motor y la [página del proyecto]({{ repo_url }}) para más información."
 }

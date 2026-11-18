@@ -1,20 +1,36 @@
-{{ p_introduction }}
+{{ instruction_p_what }}
 
-{{ p_instruction_backend }}
+### {{ instruction_h3_start }}
 
-### {{ h3_quick_start }}
+{{ placeholder_instruction_start_steps }}
 
-```javascript
+### {{ instruction_h3_script }}
+
+{{ instruction_p_script }}
+
+```js
 "quickjs";
 
-console.log("QuickJS {{ quickjs_version }}");
-console.log("Unicode", "\u4e2d\u6587", 2n ** 63n);
+console.log("Hello, QuickJS");
+console.log("2^64 =", 2n ** 64n);
+console.log(scriptArgs[0]);
 ```
 
-{{ p_quick_start_result }}
+{{ instruction_p_script_module }}
 
-### {{ h3_compatibility }}
+```js
+const value = await Promise.resolve(6 * 7);
+console.log("answer:", value);
+```
 
-{{ placeholder_compatibility_points }}
+{{ placeholder_instruction_script_notes }}
 
-{{ p_instruction_more }}
+### {{ instruction_h3_requirements }}
+
+{{ placeholder_instruction_requirements }}
+
+### {{ instruction_h3_faq }}
+
+{{ placeholder_instruction_faq }}
+
+{{ instruction_p_more }}

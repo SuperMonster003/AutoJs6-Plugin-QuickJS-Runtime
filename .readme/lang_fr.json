@@ -50,7 +50,36 @@
   "text_link_quickjs_docs": "Documentation QuickJS",
   "text_link_quickjs_source": "Dépôt source QuickJS",
   "text_link_third_party_notices": "Avis tiers",
-  "p_instruction_backend": "Cette version intègre les sources officielles fixées de QuickJS {{ quickjs_version }} dans une bibliothèque native et crée un runtime neuf pour chaque requête. La source est lue depuis un descripteur immuable; stdout, stderr, erreurs, annulation, limites et fin reviennent via le contrat hôte.",
-  "p_instruction_more": "Consultez le [README du projet]({{ repo_url }}) pour le choix ABI, les limites exactes, les propriétés de sécurité, la vérification de compilation et toute la portée de la version 1.0.",
-  "p_icon_artwork": "L'icône conserve le [SVG fourni par le responsable du projet]({{ icon_source_url }}) et sa composition d'origine. Ajustez-la dans Icon Studio et vérifiez la recette et les ressources générées avec `python .python/generate_icon_studio.py --check`."
+  "p_icon_artwork": "L'icône conserve le [SVG fourni par le responsable du projet]({{ icon_source_url }}) et sa composition d'origine. Ajustez-la dans Icon Studio et vérifiez la recette et les ressources générées avec `python .python/generate_icon_studio.py --check`.",
+  "instruction_p_what": "QuickJS Runtime permet à AutoJs6 d'exécuter du JavaScript avec le moteur QuickJS: les scripts qui commencent par `\"quickjs\";` s'exécutent dans le processus séparé de ce plugin, avec une nouvelle instance du moteur à chaque exécution. Il ne fournit que le JavaScript standard et la sortie, ce qui convient aux scripts de calcul qui n'agissent ni sur l'écran ni sur l'appareil.",
+  "instruction_h3_start": "Prise en main",
+  "instruction_start_steps": [
+    "Vérifiez que ce plugin est activé dans le Centre des plugins d'AutoJs6.",
+    "Écrivez `\"quickjs\";` sur la première ligne d'un fichier `.js` ou `.mjs`, ou nommez le fichier `*.quickjs.js` (script) ou `*.quickjs.mjs` (module ES).",
+    "Exécutez le fichier dans AutoJs6 comme d'habitude; la sortie s'affiche dans la console d'AutoJs6."
+  ],
+  "instruction_h3_script": "Utilisation dans les scripts",
+  "instruction_p_script": "Un script ordinaire peut utiliser BigInt et les autres fonctions du JavaScript standard:",
+  "instruction_p_script_module": "Un module ES (nom de fichier `*.quickjs.mjs`) prend en charge `await` au niveau supérieur:",
+  "instruction_script_notes": [
+    "Les seuls objets globaux sont les objets intégrés du JavaScript standard, `console` (log, info, debug, warn, error), `print` et `scriptArgs`.",
+    "Il n'y a ni API d'automatisation d'AutoJs6, ni objets Java, ni fichiers, ni réseau, ni minuteries, et les autres fichiers ne peuvent pas être importés. Pour ces fonctions, utilisez le moteur Rhino intégré à AutoJs6 ou le plugin Node.js Runtime."
+  ],
+  "instruction_h3_requirements": "Prérequis",
+  "instruction_requirements": [
+    "Android 7.0 ou version ultérieure et AutoJs6 6.8.0 ou version ultérieure.",
+    "Les appareils arm64-v8a, armeabi-v7a, x86_64 et x86 sont pris en charge. Ce plugin n'a besoin d'aucune autorisation supplémentaire."
+  ],
+  "instruction_h3_faq": "Questions fréquentes",
+  "instruction_faq": [
+    {
+      "q": "Raisons pour lesquelles un script est arrêté en cours d'exécution",
+      "a": "Par défaut, chaque exécution dure au plus 60 secondes, utilise au plus 64 MiB de mémoire et écrit au plus 4 MiB de sortie (sortie standard et sortie d'erreur ensemble); le script est arrêté s'il dépasse l'une de ces limites. Utilisez Rhino ou Node.js Runtime pour les tâches longues ou les sorties volumineuses."
+    },
+    {
+      "q": "Utilisation dans les applications empaquetées",
+      "a": "Impossible. Les applications empaquetées ne prennent pas en charge QuickJS."
+    }
+  ],
+  "instruction_p_more": "Voir [Documentation AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) pour toutes les entrées disponibles dans QuickJS, la [documentation de QuickJS]({{ quickjs_documentation_url }}) pour la prise en charge du langage par le moteur, et la [page du projet]({{ repo_url }}) pour plus d'informations."
 }

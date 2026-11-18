@@ -50,7 +50,36 @@
   "text_link_quickjs_docs": "QuickJS 文档",
   "text_link_quickjs_source": "QuickJS 源码仓库",
   "text_link_third_party_notices": "第三方声明",
-  "p_instruction_backend": "此版本把固定的官方 QuickJS {{ quickjs_version }} 源码嵌入原生库, 并为每个请求创建全新运行时. 源码从不可变描述符读取; stdout, stderr, 错误, 取消, 限制和完成状态通过宿主契约返回.",
-  "p_instruction_more": "ABI 选择, 精确限制, 安全属性, 构建验证和完整 1.0 版本范围请参阅 [项目 README]({{ repo_url }}).",
-  "p_icon_artwork": "图标保留维护者提供的 [SVG 原稿]({{ icon_source_url }})及原始构图. 可通过 Icon Studio 调整, 使用 `python .python/generate_icon_studio.py --check` 复核配方与生成资源的一致性."
+  "p_icon_artwork": "图标保留维护者提供的 [SVG 原稿]({{ icon_source_url }})及原始构图. 可通过 Icon Studio 调整, 使用 `python .python/generate_icon_studio.py --check` 复核配方与生成资源的一致性.",
+  "instruction_p_what": "QuickJS Runtime 让 AutoJs6 使用 QuickJS 引擎运行 JavaScript: 以 `\"quickjs\";` 开头的脚本在本插件的独立进程中执行, 每次运行都使用全新的引擎实例. 它只提供标准 JavaScript 与输出功能, 适合运行与界面和设备无关的计算类脚本.",
+  "instruction_h3_start": "开始使用",
+  "instruction_start_steps": [
+    "确认 AutoJs6 插件中心里本插件已启用.",
+    "在 `.js` 或 `.mjs` 文件的第一行写 `\"quickjs\";`, 或把文件命名为 `*.quickjs.js` (脚本) 或 `*.quickjs.mjs` (ES module).",
+    "在 AutoJs6 中照常运行该文件, 输出显示在 AutoJs6 的控制台中."
+  ],
+  "instruction_h3_script": "在脚本中使用",
+  "instruction_p_script": "普通脚本, 可以使用 BigInt 等标准 JavaScript 功能:",
+  "instruction_p_script_module": "ES module (文件名为 `*.quickjs.mjs`) 支持顶层 `await`:",
+  "instruction_script_notes": [
+    "全局对象只有标准 JavaScript 内建对象, `console` (log, info, debug, warn, error), `print` 与 `scriptArgs`.",
+    "不提供 AutoJs6 的自动化 API, Java 对象, 文件, 网络与定时器, 也不能导入其他文件. 需要这些功能时, 请使用 AutoJs6 自带的 Rhino 引擎或 Node.js Runtime 插件."
+  ],
+  "instruction_h3_requirements": "运行要求",
+  "instruction_requirements": [
+    "Android 7.0 或更高版本, AutoJs6 6.8.0 或更高版本.",
+    "支持 arm64-v8a, armeabi-v7a, x86_64 与 x86 设备. 本插件不需要额外的权限."
+  ],
+  "instruction_h3_faq": "常见问题",
+  "instruction_faq": [
+    {
+      "q": "脚本运行中被结束的原因",
+      "a": "每次运行默认最长 60 秒, 内存默认不超过 64 MiB, 输出 (标准输出与标准错误合计) 不超过 4 MiB, 超出任一项时脚本被结束. 长时间运行或输出较多的任务请改用 Rhino 或 Node.js Runtime."
+    },
+    {
+      "q": "打包应用中是否可用",
+      "a": "不可用. 打包应用不支持 QuickJS."
+    }
+  ],
+  "instruction_p_more": "QuickJS 中可用的全部入口见 [AutoJs6 文档 > 运行时 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis), 引擎的语言支持见 [QuickJS 官方文档]({{ quickjs_documentation_url }}), 其他信息见 [项目主页]({{ repo_url }})."
 }
