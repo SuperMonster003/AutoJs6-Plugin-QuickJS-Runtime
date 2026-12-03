@@ -134,6 +134,13 @@ default stack limit: 1 MiB
 
 ******
 
+#### v1.0.5
+
+_2026/12/03_
+
+- `Amélioration` Réécriture des instructions affichées dans le Centre des plugins en quatre parties: prise en main, utilisation dans les scripts, prérequis et questions fréquentes
+- `Amélioration` Remplacement des liens vers autojs6.com par leurs adresses GitHub (ce domaine expire en mars 2027)
+
 #### v1.0.4
 
 _2026/10/05_
@@ -148,12 +155,6 @@ _2026/09/19_
 
 - `Correction` Avertissements de lecture SDK XML v4 avec AGP 9.1 et contrôles d'alignement natif des APK déclenchés par erreur lors de l'assemblage des tests unitaires JVM, avec les plugins de compilation partagés 1.8.3
 - `Amélioration` compileSdk et targetSdk passent à 37 (Android 17) ; le comportement du plugin ne dépend pas de la nouvelle cible
-
-#### v1.0.2
-
-_2026/09/13_
-
-- `Correction` Utiliser des dates de compilation en anglais indépendamment de la langue de la machine
 
 ##### Historique supplémentaire
 

@@ -134,6 +134,13 @@ default stack limit: 1 MiB
 
 ******
 
+#### v1.0.5
+
+_2026/12/03_
+
+- `Improvement` Rewrote the instructions shown in Plugin Center in four parts: getting started, using it in scripts, requirements and FAQ
+- `Improvement` Updated the links to autojs6.com to their GitHub addresses (the domain expires in March 2027)
+
 #### v1.0.4
 
 _2026/10/05_
@@ -148,12 +155,6 @@ _2026/09/19_
 
 - `Fix` SDK XML v4 parsing warnings with AGP 9.1 and APK native alignment checks incorrectly triggered by JVM unit-test assembly tasks, using shared build plugins 1.8.3
 - `Improvement` Raise compileSdk and targetSdk to 37 (Android 17); the plugin's behavior does not depend on the new target
-
-#### v1.0.2
-
-_2026/09/13_
-
-- `Fix` Use English build dates in plugin metadata regardless of the build machine locale
 
 ##### For more release history
 

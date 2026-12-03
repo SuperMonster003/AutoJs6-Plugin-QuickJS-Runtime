@@ -134,6 +134,13 @@ Estado de 16 KB: el linker nativo usa un tamaño máximo de página de 16 KB y e
 
 ******
 
+#### v1.0.5
+
+_2026/12/03_
+
+- `Mejora` Se reescribieron las instrucciones del Centro de plugins en cuatro partes: primeros pasos, uso en scripts, requisitos y preguntas frecuentes
+- `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
+
 #### v1.0.4
 
 _2026/10/05_
@@ -148,12 +155,6 @@ _2026/09/19_
 
 - `Corrección` Advertencias de lectura de SDK XML v4 con AGP 9.1 y comprobaciones de alineación nativa de APK activadas por error al ensamblar pruebas unitarias JVM, mediante los plugins de compilación compartidos 1.8.3
 - `Mejora` compileSdk y targetSdk suben a 37 (Android 17); el comportamiento del plugin no depende del nuevo objetivo
-
-#### v1.0.2
-
-_2026/09/13_
-
-- `Corrección` Usar fechas de compilación en inglés independientemente del idioma de la máquina
 
 ##### Más historial de versiones
 
