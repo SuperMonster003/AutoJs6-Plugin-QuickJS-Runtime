@@ -43,4 +43,4 @@ console.log("answer:", value);
 
 사용할 수 없습니다. 패키징한 앱은 QuickJS를 지원하지 않습니다.
 
-QuickJS에서 사용할 수 있는 모든 항목은 [AutoJs6 문서 > 런타임 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis)를, 엔진의 언어 지원은 [QuickJS 공식 문서](https://bellard.org/quickjs/quickjs.html)를, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime)를 참고하십시오.
+QuickJS에서 사용할 수 있는 모든 항목은 [AutoJs6 문서 > 런타임 API (Runtime APIs)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis)를, 엔진의 언어 지원은 [QuickJS 공식 문서](https://bellard.org/quickjs/quickjs.html)를, 그 밖의 정보는 [프로젝트 페이지](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime)를 참고하십시오.

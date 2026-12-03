@@ -43,4 +43,4 @@ Par défaut, chaque exécution dure au plus 60 secondes, utilise au plus 64 MiB 
 
 Impossible. Les applications empaquetées ne prennent pas en charge QuickJS.
 
-Voir [Documentation AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) pour toutes les entrées disponibles dans QuickJS, la [documentation de QuickJS](https://bellard.org/quickjs/quickjs.html) pour la prise en charge du langage par le moteur, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) pour plus d'informations.
+Voir [Documentation AutoJs6 > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis) pour toutes les entrées disponibles dans QuickJS, la [documentation de QuickJS](https://bellard.org/quickjs/quickjs.html) pour la prise en charge du langage par le moteur, et la [page du projet](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) pour plus d'informations.

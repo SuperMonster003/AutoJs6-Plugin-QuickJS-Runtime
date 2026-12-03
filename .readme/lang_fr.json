@@ -81,5 +81,5 @@
       "a": "Impossible. Les applications empaquetées ne prennent pas en charge QuickJS."
     }
   ],
-  "instruction_p_more": "Voir [Documentation AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) pour toutes les entrées disponibles dans QuickJS, la [documentation de QuickJS]({{ quickjs_documentation_url }}) pour la prise en charge du langage par le moteur, et la [page du projet]({{ repo_url }}) pour plus d'informations."
+  "instruction_p_more": "Voir [Documentation AutoJs6 > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis) pour toutes les entrées disponibles dans QuickJS, la [documentation de QuickJS]({{ quickjs_documentation_url }}) pour la prise en charge du langage par le moteur, et la [page du projet]({{ repo_url }}) pour plus d'informations."
 }

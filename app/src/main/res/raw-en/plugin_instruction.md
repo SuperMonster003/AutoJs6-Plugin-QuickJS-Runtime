@@ -43,4 +43,4 @@ By default each run lasts at most 60 seconds, uses at most 64 MiB of memory and 
 
 Not possible. Packaged apps do not support QuickJS.
 
-See [AutoJs6 documentation > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) for every entry available in QuickJS, the [QuickJS documentation](https://bellard.org/quickjs/quickjs.html) for the language support of the engine, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) for more information.
+See [AutoJs6 documentation > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis) for every entry available in QuickJS, the [QuickJS documentation](https://bellard.org/quickjs/quickjs.html) for the language support of the engine, and the [project homepage](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) for more information.

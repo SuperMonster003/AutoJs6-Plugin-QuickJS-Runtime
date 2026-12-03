@@ -81,5 +81,5 @@
       "a": "Невозможно. Упакованные приложения не поддерживают QuickJS."
     }
   ],
-  "instruction_p_more": "Все доступные в QuickJS точки входа см. в [Документация AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), поддержку языка движком - в [документации QuickJS]({{ quickjs_documentation_url }}), дополнительные сведения - на [странице проекта]({{ repo_url }})."
+  "instruction_p_more": "Все доступные в QuickJS точки входа см. в [Документация AutoJs6 > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), поддержку языка движком - в [документации QuickJS]({{ quickjs_documentation_url }}), дополнительные сведения - на [странице проекта]({{ repo_url }})."
 }

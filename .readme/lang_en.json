@@ -81,5 +81,5 @@
       "a": "Not possible. Packaged apps do not support QuickJS."
     }
   ],
-  "instruction_p_more": "See [AutoJs6 documentation > Runtime APIs](https://docs.autojs6.com/#/runtimeApis) for every entry available in QuickJS, the [QuickJS documentation]({{ quickjs_documentation_url }}) for the language support of the engine, and the [project homepage]({{ repo_url }}) for more information."
+  "instruction_p_more": "See [AutoJs6 documentation > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis) for every entry available in QuickJS, the [QuickJS documentation]({{ quickjs_documentation_url }}) for the language support of the engine, and the [project homepage]({{ repo_url }}) for more information."
 }

@@ -81,5 +81,5 @@
       "a": "不可用. 打包應用不支持 QuickJS."
     }
   ],
-  "instruction_p_more": "QuickJS 中可用的全部入口見 [AutoJs6 文檔 > 運行時 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis), 引擎的語言支持見 [QuickJS 官方文檔]({{ quickjs_documentation_url }}), 其他信息見 [項目主頁]({{ repo_url }})."
+  "instruction_p_more": "QuickJS 中可用的全部入口見 [AutoJs6 文檔 > 運行時 API (Runtime APIs)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), 引擎的語言支持見 [QuickJS 官方文檔]({{ quickjs_documentation_url }}), 其他信息見 [項目主頁]({{ repo_url }})."
 }

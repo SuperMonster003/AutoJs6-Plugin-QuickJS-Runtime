@@ -81,5 +81,5 @@
       "a": "利用できません. パッケージ化したアプリは QuickJS に対応していません."
     }
   ],
-  "instruction_p_more": "QuickJS で使えるすべてのエントリは [AutoJs6 ドキュメント > ランタイム API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis) を, エンジンの言語サポートは [QuickJS の公式ドキュメント]({{ quickjs_documentation_url }}) を, その他の情報は [プロジェクトページ]({{ repo_url }}) を参照してください."
+  "instruction_p_more": "QuickJS で使えるすべてのエントリは [AutoJs6 ドキュメント > ランタイム API (Runtime APIs)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis) を, エンジンの言語サポートは [QuickJS の公式ドキュメント]({{ quickjs_documentation_url }}) を, その他の情報は [プロジェクトページ]({{ repo_url }}) を参照してください."
 }

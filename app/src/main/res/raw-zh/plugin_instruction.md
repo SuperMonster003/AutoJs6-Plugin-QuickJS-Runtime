@@ -43,4 +43,4 @@ console.log("answer:", value);
 
 不可用. 打包应用不支持 QuickJS.
 
-QuickJS 中可用的全部入口见 [AutoJs6 文档 > 运行时 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis), 引擎的语言支持见 [QuickJS 官方文档](https://bellard.org/quickjs/quickjs.html), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+QuickJS 中可用的全部入口见 [AutoJs6 文档 > 运行时 API (Runtime APIs)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), 引擎的语言支持见 [QuickJS 官方文档](https://bellard.org/quickjs/quickjs.html), 其他信息见 [项目主页](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

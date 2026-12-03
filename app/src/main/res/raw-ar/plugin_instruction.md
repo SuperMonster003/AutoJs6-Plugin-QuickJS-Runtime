@@ -43,4 +43,4 @@ console.log("answer:", value);
 
 غير ممكن. لا تدعم التطبيقات المحزّمة QuickJS.
 
-جميع المداخل المتاحة في QuickJS في [وثائق AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), ودعم المحرك للغة في [وثائق QuickJS](https://bellard.org/quickjs/quickjs.html), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+جميع المداخل المتاحة في QuickJS في [وثائق AutoJs6 > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), ودعم المحرك للغة في [وثائق QuickJS](https://bellard.org/quickjs/quickjs.html), ومعلومات أخرى في [صفحة المشروع](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

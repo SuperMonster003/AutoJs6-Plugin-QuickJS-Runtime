@@ -43,4 +43,4 @@ console.log("answer:", value);
 
 Невозможно. Упакованные приложения не поддерживают QuickJS.
 
-Все доступные в QuickJS точки входа см. в [Документация AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), поддержку языка движком - в [документации QuickJS](https://bellard.org/quickjs/quickjs.html), дополнительные сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+Все доступные в QuickJS точки входа см. в [Документация AutoJs6 > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), поддержку языка движком - в [документации QuickJS](https://bellard.org/quickjs/quickjs.html), дополнительные сведения - на [странице проекта](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

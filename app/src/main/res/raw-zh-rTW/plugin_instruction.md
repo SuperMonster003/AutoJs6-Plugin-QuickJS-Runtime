@@ -43,4 +43,4 @@ console.log("answer:", value);
 
 無法使用. 打包的應用程式不支援 QuickJS.
 
-QuickJS 中可用的全部入口見 [AutoJs6 文件 > 執行環境 API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis), 引擎的語言支援見 [QuickJS 官方文件](https://bellard.org/quickjs/quickjs.html), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).
+QuickJS 中可用的全部入口見 [AutoJs6 文件 > 執行環境 API (Runtime APIs)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), 引擎的語言支援見 [QuickJS 官方文件](https://bellard.org/quickjs/quickjs.html), 其他資訊見 [專案主頁](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime).

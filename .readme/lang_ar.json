@@ -81,5 +81,5 @@
       "a": "غير ممكن. لا تدعم التطبيقات المحزّمة QuickJS."
     }
   ],
-  "instruction_p_more": "جميع المداخل المتاحة في QuickJS في [وثائق AutoJs6 > Runtime APIs](https://docs.autojs6.com/#/runtimeApis), ودعم المحرك للغة في [وثائق QuickJS]({{ quickjs_documentation_url }}), ومعلومات أخرى في [صفحة المشروع]({{ repo_url }})."
+  "instruction_p_more": "جميع المداخل المتاحة في QuickJS في [وثائق AutoJs6 > Runtime APIs](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis), ودعم المحرك للغة في [وثائق QuickJS]({{ quickjs_documentation_url }}), ومعلومات أخرى في [صفحة المشروع]({{ repo_url }})."
 }

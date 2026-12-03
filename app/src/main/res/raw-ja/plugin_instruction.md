@@ -43,4 +43,4 @@ console.log("answer:", value);
 
 利用できません. パッケージ化したアプリは QuickJS に対応していません.
 
-QuickJS で使えるすべてのエントリは [AutoJs6 ドキュメント > ランタイム API (Runtime APIs)](https://docs.autojs6.com/#/runtimeApis) を, エンジンの言語サポートは [QuickJS の公式ドキュメント](https://bellard.org/quickjs/quickjs.html) を, その他の情報は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) を参照してください.
+QuickJS で使えるすべてのエントリは [AutoJs6 ドキュメント > ランタイム API (Runtime APIs)](https://supermonster003.github.io/AutoJs6-Documentation/#/runtimeApis) を, エンジンの言語サポートは [QuickJS の公式ドキュメント](https://bellard.org/quickjs/quickjs.html) を, その他の情報は [プロジェクトページ](https://github.com/SuperMonster003/AutoJs6-Plugin-QuickJS-Runtime) を参照してください.
