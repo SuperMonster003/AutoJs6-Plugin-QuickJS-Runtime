@@ -136,7 +136,7 @@ Estado de 16 KB: el linker nativo usa un tamaño máximo de página de 16 KB y e
 
 #### v1.0.5
 
-_2026/12/03_
+_2026/12/04_
 
 - `Mejora` Se reescribieron las instrucciones del Centro de plugins en cuatro partes: primeros pasos, uso en scripts, requisitos y preguntas frecuentes
 - `Mejora` Se reemplazaron los enlaces a autojs6.com por sus direcciones en GitHub (el dominio caduca en marzo de 2027)
